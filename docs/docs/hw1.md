@@ -78,3 +78,8 @@ $ make install
 [install.png](../img/hw1/install.png)
 
 ## Git workflow
+
+Создан публичный гит репозиторий, расположенный на [GitHub](https://github.com/lllchak/itmo-epml-hw), сдача работ осуществляется через заведение пул-реквеста из ветки с названием `hw/<number>`
+
+Пример:
+[pre_commit.png](../img/hw1/pre_commit.png)
