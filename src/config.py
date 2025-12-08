@@ -18,6 +18,8 @@ MODELS_DIR = PROJ_ROOT / "models"
 REPORTS_DIR = PROJ_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
+RUNS_ARTIFACTS = PROJ_ROOT / "mlruns/artifacts"
+
 try:
     from tqdm import tqdm
 

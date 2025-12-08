@@ -1,11 +1,8 @@
-from typing import Tuple
 from pathlib import Path
 
-import typer
-
-from loguru import logger
-
 import pandas as pd
+import typer
+from loguru import logger
 from sklearn.model_selection import train_test_split
 
 from src.config import PROCESSED_DATA_DIR, RAW_DATA_DIR
@@ -19,7 +16,7 @@ def load_raw(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def split(input_path: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
+def split(input_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     raw = load_raw(input_path)
 
     train, test = train_test_split(
@@ -31,15 +28,18 @@ def split(input_path: Path) -> Tuple[pd.DataFrame, pd.DataFrame]:
 
     return train, test
 
+
 @app.command()
 def main(
     input_path: Path = RAW_DATA_DIR / "titanic.csv",
     train_path: Path = PROCESSED_DATA_DIR / "train.csv",
-    test_path: Path = PROCESSED_DATA_DIR / "test.csv"
+    test_path: Path = PROCESSED_DATA_DIR / "test.csv",
 ) -> None:
     train, test = split(input_path)
 
-    logger.info(f"Train size: {train.shape}; Test size: {test.shape} (test size ratio = {TEST_SIZE})")
+    logger.info(
+        f"Train size: {train.shape}; Test size: {test.shape} (test size ratio = {TEST_SIZE})"
+    )
 
     train.to_csv(train_path, index=False)
     test.to_csv(test_path, index=False)

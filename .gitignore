@@ -220,3 +220,6 @@ reports/plots/*
 !reports/experiments/.gitkeep
 !reports/plots/.gitkeep
 data_logs/
+
+/mlruns/
+mlflow.db
