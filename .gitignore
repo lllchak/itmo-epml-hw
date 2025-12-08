@@ -182,21 +182,41 @@ cython_debug/
 
 .env
 
-data/raw/*
 data/processed/*
 data/external/*
-!data/raw/*.dvc
+data/interim/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 !data/external/.gitkeep
+!data/interim/.gitkeep
 
-# Model files
 models/*.pkl
 models/*.h5
-models/*.pt
-models/*.pth
-models/*.onnx
 models/*.joblib
+reports/models/*
 !models/.gitkeep
+!reports/models/.gitkeep
 
-!notebooks/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+*.ipynb_checkpoints
+
+.dvc/cache
+.dvc/tmp
+.dvc/config.local
+storage/local/*
+!storage/local/.gitkeep
+storage/s3/*
+!storage/s3/.gitkeep
+!*.dvc
+!.dvc/
+
+
+experiments/*
+!experiments/.gitkeep
+reports/experiments/*
+reports/plots/*
+!reports/experiments/.gitkeep
+!reports/plots/.gitkeep
+data_logs/
