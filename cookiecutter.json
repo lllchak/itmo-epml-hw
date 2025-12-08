@@ -1,0 +1,16 @@
+{
+    "project_name": "EPML Template",
+    "project_slug": "epml-template",
+    "author_name": "Pavel Lyulchak",
+    "author_email": "pilyulchak@example.com",
+    "python_version": "3.12",
+    "open_source_license": "MIT",
+    "use_poetry": "yes",
+    "use_docker": "yes",
+    "use_pre_commit": "yes",
+    "use_black": "yes",
+    "use_ruff": "yes",
+    "use_mypy": "yes",
+    "ml_framework": "scikit-learn",
+    "dataset": "Titanic"
+}
