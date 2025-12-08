@@ -9,8 +9,8 @@ stages:
       size: 44225
     - path: src/dataset/split.py
       hash: md5
-      md5: 8e5801c9d52e1a27faa1486de58992c9
-      size: 1200
+      md5: 0696d5fc08188bfdbb819a1790c233ff
+      size: 1189
     outs:
     - path: data/processed/test.csv
       hash: md5
