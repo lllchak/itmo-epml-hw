@@ -1,0 +1,9 @@
+stages:
+  split:
+    cmd: poetry run python -m src.dataset.split
+    deps:
+      - data/raw/titanic.csv
+      - src/dataset/split.py
+    outs:
+      - data/processed/test.csv
+      - data/processed/train.csv

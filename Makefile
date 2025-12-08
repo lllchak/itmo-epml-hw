@@ -20,6 +20,19 @@ lint:
 test:
 	poetry run pytest tests/ -v --cov=src --cov-report=html --cov-report=term-missing
 
+train: process-data
+	mkdir -p mlruns/artifacts
+	poetry run python -m src.modeling.train
+
+pull-data:
+	poetry run dvc pull
+
+process-data: pull-data
+	poetry run dvc repro
+
+run-mlflow:
+	nohup poetry run mlflow ui --backend-store-uri sqlite:///mlflow.db --backend-store-uri sqlite:///mlflow.db --default-artifact-root file:./mlruns --host 127.0.0.1 --port 5001 > mlflow.log 2>&1 &
+
 clean:
 	find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 	find . -type f -name "*.pyc" -delete
