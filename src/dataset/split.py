@@ -16,7 +16,7 @@ def load_raw(path: Path) -> pd.DataFrame:
     return pd.read_csv(path)
 
 
-def split(input_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+def split_raw(input_path: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
     raw = load_raw(input_path)
 
     train, test = train_test_split(
@@ -35,7 +35,7 @@ def main(
     train_path: Path = PROCESSED_DATA_DIR / "train.csv",
     test_path: Path = PROCESSED_DATA_DIR / "test.csv",
 ) -> None:
-    train, test = split(input_path)
+    train, test = split_raw(input_path)
 
     logger.info(
         f"Train size: {train.shape}; Test size: {test.shape} (test size ratio = {TEST_SIZE})"

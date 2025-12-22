@@ -4,9 +4,13 @@ PORT ?= 1234
 
 .PHONY: install format lint test clean docker-build docker-run docker-clean all
 
-install:
+vendor:
+	@pip install poetry==2.2.1
+
+install: vendor
 	@poetry lock && poetry install
 	@poetry run pre-commit install
+	@pip install apache-airflow==3.1.5
 
 format:
 	@poetry run black src/ tests/
@@ -33,6 +37,13 @@ process-data: pull-data
 run-mlflow:
 	@nohup poetry run mlflow ui --backend-store-uri sqlite:///mlflow.db --backend-store-uri sqlite:///mlflow.db --default-artifact-root file:./mlruns --host 127.0.0.1 --port 5001 > mlflow.log 2>&1 &
 
+run-airflow:
+	@mkdir -p $(PWD)/airflow
+	@export AIRFLOW_HOME=$(PWD)/airflow && \
+	 export AIRFLOW__CORE__LOAD_EXAMPLES=False && \
+	 export AIRFLOW__CORE__DAGS_FOLDER=$(PWD)/src/dags && \
+	 airflow standalone
+
 clean:
 	@find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
 	@find . -type f -name "*.pyc" -delete
@@ -41,7 +52,7 @@ clean:
 	@find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
 	@find . -type d -name ".mypy_cache" -exec rm -rf {} + 2>/dev/null || true
 	@find . -type d -name ".ruff_cache" -exec rm -rf {} + 2>/dev/null || true
-	@rm -rf htmlcov/ .coverage
+	@rm -rf htmlcov/ .coverage airflow/ mlflow.db mlruns/ mlflow.log
 
 docker-build:
 	@docker build -t ${IMAGE_NAME} .
