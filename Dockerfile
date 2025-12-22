@@ -15,4 +15,4 @@ RUN poetry install --no-root --no-interaction
 
 COPY . .
 
-CMD ["pytest", "tests/"]
+CMD ["make", "train"]
