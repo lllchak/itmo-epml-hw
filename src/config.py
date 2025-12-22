@@ -6,7 +6,6 @@ from loguru import logger
 load_dotenv()
 
 PROJ_ROOT = Path(__file__).resolve().parents[1]
-logger.info(f"PROJ_ROOT path is: {PROJ_ROOT}")
 
 DATA_DIR = PROJ_ROOT / "data"
 RAW_DATA_DIR = DATA_DIR / "raw"
@@ -18,6 +17,8 @@ MODELS_DIR = PROJ_ROOT / "models"
 
 REPORTS_DIR = PROJ_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
+
+RUNS_ARTIFACTS = PROJ_ROOT / "mlruns/artifacts"
 
 try:
     from tqdm import tqdm

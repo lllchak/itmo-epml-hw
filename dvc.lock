@@ -1,0 +1,22 @@
+schema: '2.0'
+stages:
+  split:
+    cmd: poetry run python -m src.dataset.split
+    deps:
+    - path: data/raw/titanic.csv
+      hash: md5
+      md5: d288eb65a7142ed81be1fed8cca9d947
+      size: 44225
+    - path: src/dataset/split.py
+      hash: md5
+      md5: 0696d5fc08188bfdbb819a1790c233ff
+      size: 1189
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 7cfcb08a3fc963c568de7a07dd339a4a
+      size: 4746
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 57cad01f4cde89268f94e24fe4e0fc6d
+      size: 40721
